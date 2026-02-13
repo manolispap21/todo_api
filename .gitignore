@@ -1,0 +1,54 @@
+# Ignore bundler config
+/.bundle
+
+# Ignore log files
+/log/*
+!/log/.keep
+
+# Ignore tmp files
+/tmp/*
+!/tmp/.keep
+
+# Ignore storage
+/storage/*
+!/storage/.keep
+
+# Ignore byebug history
+.byebug_history
+
+# Ignore SQLite databases
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+# Ignore credentials & master key
+/config/master.key
+/config/credentials.yml.enc
+
+# Ignore environment variables
+.env
+
+# Ignore vendor bundle
+/vendor/bundle
+
+# Ignore node modules (if any)
+/node_modules
+
+# Ignore coverage reports
+/coverage
+
+# Ignore swagger generated files (optional but recommended)
+/swagger/*.json
+/swagger/*.yaml
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Ignore test output
+/test.log
