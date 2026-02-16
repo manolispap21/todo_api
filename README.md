@@ -19,16 +19,6 @@
 
 ---
 
-## Τεχνολογίες
-
-- Ruby 3.2
-- Rails 7.1 (API mode)
-- SQLite
-- RSpec
-- JWT
-- Rswag (OpenAPI / Swagger)
-
----
 
 ## Εγκατάσταση
 
