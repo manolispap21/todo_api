@@ -144,7 +144,3 @@ Authorization: Bearer <token>
 μόνο στα δικά του Todos και Items.
 
 ---
-
-## Ακαδημαϊκό Έτος
-
-2025 – 2026
