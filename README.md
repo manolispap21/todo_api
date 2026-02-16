@@ -55,7 +55,7 @@ RAILS_ENV=test rails rswag:specs:swaggerize
 http://localhost:3000/api-docs
 ```
 
-Εκεί εμφανίζονται όλα τα endpoints με δυνατότητα δοκιμής (Try it out).
+Εκεί εμφανίζονται όλα τα endpoints με δυνατότητα δοκιμής
 
 ---
 
