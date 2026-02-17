@@ -2,9 +2,24 @@ require 'swagger_helper'
 
 RSpec.describe 'Todo API V1', type: :request do
 
-  ############################
-  # AUTHENTICATION
-  ############################
+  let!(:user) do
+    User.create!(
+      name: 'Swagger',
+      email: 'swagger@test.com',
+      password: '123456'
+    )
+  end
+
+  let(:token) do
+    post '/auth/login', params: {
+      email: 'swagger@test.com',
+      password: '123456'
+    }
+
+    JSON.parse(response.body)['token']
+  end
+
+  let(:Authorization) { "Bearer #{token}" }
 
   path '/signup' do
     post 'Signup user' do
@@ -23,53 +38,17 @@ RSpec.describe 'Todo API V1', type: :request do
       }
 
       response '201', 'User created' do
-        let(:user) { { name: 'Swagger', email: 'swagger@test.com', password: '123456' } }
+        let(:user) { { name: 'New User', email: 'new@test.com', password: '123456' } }
         run_test!
       end
     end
   end
-
-  path '/auth/login' do
-    post 'Login user' do
-      tags 'Authentication'
-      consumes 'application/json'
-      produces 'application/json'
-
-      parameter name: :credentials, in: :body, schema: {
-        type: :object,
-        properties: {
-          email: { type: :string },
-          password: { type: :string }
-        },
-        required: ['email', 'password']
-      }
-
-      response '200', 'Login successful' do
-        let(:credentials) { { email: 'swagger@test.com', password: '123456' } }
-        run_test!
-      end
-    end
-  end
-
-  path '/auth/logout' do
-    get 'Logout user' do
-      tags 'Authentication'
-      produces 'application/json'
-
-      response '200', 'Logout successful' do
-        run_test!
-      end
-    end
-  end
-
-  ############################
-  # TODOS
-  ############################
 
   path '/todos' do
-    get 'List all todos and items' do
+    get 'List all todos' do
       tags 'Todos'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       response '200', 'Todos retrieved' do
         run_test!
@@ -80,6 +59,7 @@ RSpec.describe 'Todo API V1', type: :request do
       tags 'Todos'
       consumes 'application/json'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       parameter name: :todo, in: :body, schema: {
         type: :object,
@@ -99,12 +79,15 @@ RSpec.describe 'Todo API V1', type: :request do
   path '/todos/{id}' do
     parameter name: :id, in: :path, type: :integer
 
+    let!(:todo_record) { user.todos.create!(title: 'Test Todo') }
+    let(:id) { todo_record.id }
+
     get 'Get a todo' do
       tags 'Todos'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       response '200', 'Todo found' do
-        let(:id) { 1 }
         run_test!
       end
     end
@@ -113,6 +96,7 @@ RSpec.describe 'Todo API V1', type: :request do
       tags 'Todos'
       consumes 'application/json'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       parameter name: :todo, in: :body, schema: {
         type: :object,
@@ -122,34 +106,33 @@ RSpec.describe 'Todo API V1', type: :request do
       }
 
       response '200', 'Todo updated' do
-        let(:id) { 1 }
-        let(:todo) { { title: 'Updated Swagger Todo' } }
+        let(:todo) { { title: 'Updated Todo' } }
         run_test!
       end
     end
 
-    delete 'Delete a todo and its items' do
+    delete 'Delete a todo' do
       tags 'Todos'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       response '204', 'Todo deleted' do
-        let(:id) { 1 }
         run_test!
       end
     end
   end
 
-  ############################
-  # ITEMS
-  ############################
-
   path '/todos/{id}/items' do
     parameter name: :id, in: :path, type: :integer
+
+    let!(:todo_record) { user.todos.create!(title: 'Todo with Items') }
+    let(:id) { todo_record.id }
 
     post 'Create a todo item' do
       tags 'Items'
       consumes 'application/json'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       parameter name: :item, in: :body, schema: {
         type: :object,
@@ -161,24 +144,28 @@ RSpec.describe 'Todo API V1', type: :request do
       }
 
       response '201', 'Item created' do
-        let(:id) { 1 }
         let(:item) { { name: 'Swagger Item', done: false } }
         run_test!
       end
     end
   end
 
-  path '/todos/{id}/items/{iid}' do
+  path '/todos/{id}/items/{item_id}' do
     parameter name: :id, in: :path, type: :integer
-    parameter name: :iid, in: :path, type: :integer
+    parameter name: :item_id, in: :path, type: :integer
+
+    let!(:todo_record) { user.todos.create!(title: 'Todo with Item') }
+    let!(:item_record) { todo_record.items.create!(name: 'Test Item', done: false) }
+
+    let(:id) { todo_record.id }
+    let(:item_id) { item_record.id }
 
     get 'Get a todo item' do
       tags 'Items'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       response '200', 'Item found' do
-        let(:id) { 1 }
-        let(:iid) { 1 }
         run_test!
       end
     end
@@ -187,6 +174,7 @@ RSpec.describe 'Todo API V1', type: :request do
       tags 'Items'
       consumes 'application/json'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       parameter name: :item, in: :body, schema: {
         type: :object,
@@ -197,8 +185,6 @@ RSpec.describe 'Todo API V1', type: :request do
       }
 
       response '200', 'Item updated' do
-        let(:id) { 1 }
-        let(:iid) { 1 }
         let(:item) { { done: true } }
         run_test!
       end
@@ -207,10 +193,9 @@ RSpec.describe 'Todo API V1', type: :request do
     delete 'Delete a todo item' do
       tags 'Items'
       produces 'application/json'
+      security [ bearerAuth: [] ]
 
       response '204', 'Item deleted' do
-        let(:id) { 1 }
-        let(:iid) { 1 }
         run_test!
       end
     end
