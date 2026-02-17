@@ -1,24 +1,13 @@
 # Todo API -- RESTful Υπηρεσία Διαχείρισης Εκκρεμοτήτων
 
-<<<<<<< HEAD
 Πανεπιστήμιο Πειραιώς\
 Απαλλακτική εργασία στο μάθημα «Υπηρεσιοστρεφές Λογισμικό»
-=======
-Πανεπιστήμιο Πειραιώς
-Απαλλακτική εργασία στο μάθημα «Υπηρεσιοστρεφές Λογισμικό»
-
->>>>>>> cad725d (Final fixes)
 ------------------------------------------------------------------------
 
 ## Περιγραφή
 
-<<<<<<< HEAD
 Το Todo API αποτελεί μια RESTful υπηρεσία διαχείρισης λίστας
 εκκρεμοτήτων (Todo Lists) και των επιμέρους στοιχείων τους (Todo Items).
-=======
-Το API αυτό αποτελεί μια RESTful υπηρεσία διαχείρισης λίστας
-εκκρεμοτήτων και των επιμέρους στοιχείων τους.
->>>>>>> cad725d (Final fixes)
 
 Η εφαρμογή υλοποιήθηκε με Ruby on Rails και ακολουθεί τις αρχές της REST
 αρχιτεκτονικής. Παρέχει λειτουργίες δημιουργίας, προβολής, ενημέρωσης
@@ -30,11 +19,6 @@
 
 ------------------------------------------------------------------------
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> cad725d (Final fixes)
 ## Τεχνολογίες
 
 -   Ruby on Rails
@@ -45,10 +29,6 @@
 -   HTTPie (για δοκιμές μέσω γραμμής εντολών)
 
 ------------------------------------------------------------------------
-<<<<<<< HEAD
-=======
->>>>>>> fa86e59 (Final fixes)
->>>>>>> cad725d (Final fixes)
 
 ## Εγκατάσταση και Εκτέλεση
 
@@ -78,23 +58,11 @@
 
     rails db:create\
     rails db:migrate
-<<<<<<< HEAD
 
 5.  Εκκίνηση server:
 
     rails server
 
-=======
-
-<<<<<<< HEAD
-Εκεί εμφανίζονται όλα τα endpoints με δυνατότητα δοκιμής
-=======
-5.  Εκκίνηση server:
->>>>>>> fa86e59 (Final fixes)
-
-    rails server
-
->>>>>>> cad725d (Final fixes)
 6.  Πρόσβαση στο API:
 
     http://localhost:3000
@@ -186,68 +154,4 @@ bundle exec rspec
 
 http POST :3000/auth/login email=swagger@test.com password=123456
 
-<<<<<<< HEAD
 http GET :3000/todos "Authorization:Bearer `<token>`{=html}"
-=======
-<<<<<<< HEAD
-```bash
-http POST :3000/auth/login email=test@test.com password=123456
-```
-
-### Δημιουργία Todo
-
-```bash
-http POST :3000/todos title="My Todo" "Authorization:Bearer TOKEN"
-```
-
----
-
-## Endpoints
-
-### Authentication
-
-```
-POST /signup
-POST /auth/login
-GET /auth/logout
-```
-
-### Todos
-
-```
-GET /todos
-POST /todos
-GET /todos/:id
-PUT /todos/:id
-DELETE /todos/:id
-```
-
-### Todo Items
-
-```
-POST /todos/:id/items
-GET /todos/:id/items/:iid
-PUT /todos/:id/items/:iid
-DELETE /todos/:id/items/:iid
-```
-
----
-
-## Ασφάλεια
-
-Η εφαρμογή χρησιμοποιεί JWT (JSON Web Tokens).
-
-Κάθε προστατευμένο endpoint απαιτεί:
-
-```
-Authorization: Bearer <token>
-```
-
-Η εξουσιοδότηση (authorization) διασφαλίζει ότι κάθε χρήστης έχει πρόσβαση  
-μόνο στα δικά του Todos και Items.
-
----
-=======
-http GET :3000/todos "Authorization:Bearer `<token>`{=html}"
->>>>>>> fa86e59 (Final fixes)
->>>>>>> cad725d (Final fixes)
