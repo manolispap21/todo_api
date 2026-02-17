@@ -1,136 +1,157 @@
-# Todo REST API – Ruby on Rails 7
+# Todo API -- RESTful Υπηρεσία Διαχείρισης Εκκρεμοτήτων
+
+Πανεπιστήμιο Πειραιώς\
+Απαλλακτική εργασία στο μάθημα «Υπηρεσιοστρεφές Λογισμικό»
+------------------------------------------------------------------------
 
 ## Περιγραφή
 
-Η παρούσα εργασία υλοποιεί ένα REST API για διαχείριση λίστας εκκρεμοτήτων (Todo List)  
-με χρήση Ruby on Rails (API mode).
+Το Todo API αποτελεί μια RESTful υπηρεσία διαχείρισης λίστας
+εκκρεμοτήτων (Todo Lists) και των επιμέρους στοιχείων τους (Todo Items).
 
-Κάθε χρήστης μπορεί να δημιουργεί Todo λίστες και κάθε Todo περιέχει επιμέρους  
-στοιχεία (Todo Items).
+Η εφαρμογή υλοποιήθηκε με Ruby on Rails και ακολουθεί τις αρχές της REST
+αρχιτεκτονικής. Παρέχει λειτουργίες δημιουργίας, προβολής, ενημέρωσης
+και διαγραφής δεδομένων μέσω HTTP αιτημάτων, με χρήση JSON μορφής
+ανταλλαγής δεδομένων.
 
-Η εφαρμογή περιλαμβάνει:
+Η αυθεντικοποίηση των χρηστών πραγματοποιείται μέσω JSON Web Token
+(JWT).
 
-- JWT Authentication (Signup / Login / Logout)
-- Authorization (κάθε χρήστης βλέπει μόνο τα δικά του δεδομένα)
-- Πλήρες CRUD για Todos
-- Πλήρες CRUD για Todo Items (nested resources)
-- Test Driven Development (RSpec request specs)
-- Τεκμηρίωση API με OpenAPI / Swagger (rswag)
+------------------------------------------------------------------------
 
----
+## Τεχνολογίες
 
+-   Ruby on Rails
+-   SQLite3
+-   RSpec
+-   Rswag (Swagger / OpenAPI Documentation)
+-   JWT Authentication
+-   HTTPie (για δοκιμές μέσω γραμμής εντολών)
 
-## Εγκατάσταση
+------------------------------------------------------------------------
 
-```bash
-bundle install
-rails db:migrate
-```
+## Εγκατάσταση και Εκτέλεση
 
-## Εκκίνηση Server
+### Απαιτήσεις
 
-```bash
-rails s
-```
+-   Ubuntu ή αντίστοιχο περιβάλλον
+-   Ruby
+-   Rails
+-   SQLite3
+-   Bundler
 
-Η εφαρμογή τρέχει στο:
+### Βήματα Εκτέλεσης
 
-```
-http://localhost:3000
-```
+1.  Κλωνοποίηση αποθετηρίου:
 
----
+    git clone https://github.com/manolispap21/todo_api.git
 
-## Swagger – Εγχειρίδιο Χρήσης API
+2.  Μετάβαση στον φάκελο:
 
-Για να δημιουργηθεί το Swagger documentation:
+    cd todo_api
 
-```bash
-RAILS_ENV=test rails rswag:specs:swaggerize
-```
+3.  Εγκατάσταση εξαρτήσεων:
 
-Στη συνέχεια:
+    bundle install
 
-```
-http://localhost:3000/api-docs
-```
+4.  Δημιουργία και ενημέρωση βάσης:
 
-Εκεί εμφανίζονται όλα τα endpoints με δυνατότητα δοκιμής
+    rails db:create\
+    rails db:migrate
 
----
+5.  Εκκίνηση server:
 
-## Εκτέλεση Tests
+    rails server
 
-```bash
+6.  Πρόσβαση στο API:
+
+    http://localhost:3000
+
+7.  Πρόσβαση στο Swagger UI:
+
+    http://localhost:3000/api-docs
+
+------------------------------------------------------------------------
+
+## Authentication
+
+Το API υποστηρίζει:
+
+-   POST /signup
+-   POST /auth/login
+-   GET /auth/logout
+
+Μετά την επιτυχή σύνδεση, επιστρέφεται JWT token.\
+Το token αποστέλλεται στα protected endpoints μέσω του HTTP header:
+
+Authorization: Bearer `<token>`{=html}
+
+------------------------------------------------------------------------
+
+## Endpoints -- Todo Lists
+
+-   GET /todos\
+    Επιστρέφει όλα τα todos του authenticated χρήστη.
+
+-   POST /todos\
+    Δημιουργεί νέο todo.
+
+-   GET /todos/{id}\
+    Επιστρέφει συγκεκριμένο todo.
+
+-   PUT /todos/{id}\
+    Ενημερώνει todo.
+
+-   DELETE /todos/{id}\
+    Διαγράφει todo και τα αντίστοιχα items.
+
+Κάθε todo περιλαμβάνει: - id - title - user_id - created_at - updated_at
+
+------------------------------------------------------------------------
+
+## Endpoints -- Todo Items
+
+-   POST /todos/{id}/items\
+    Δημιουργεί νέο item σε συγκεκριμένο todo.
+
+-   GET /todos/{id}/items/{item_id}\
+    Επιστρέφει συγκεκριμένο item.
+
+-   PUT /todos/{id}/items/{item_id}\
+    Ενημερώνει item.
+
+-   DELETE /todos/{id}/items/{item_id}\
+    Διαγράφει item.
+
+Κάθε item περιλαμβάνει: - id - name - todo_id - done (boolean) -
+created_at - updated_at
+
+Όλα τα παραπάνω endpoints απαιτούν έγκυρο JWT token.
+
+------------------------------------------------------------------------
+
+## Testing
+
+Η ανάπτυξη του API συνοδεύεται από αυτοματοποιημένα tests (RSpec) τα
+οποία:
+
+-   Ελέγχουν τη λειτουργία των endpoints
+-   Επαληθεύουν τα HTTP status codes
+-   Παράγουν αυτόματα το Swagger documentation μέσω Rswag
+
+Εκτέλεση tests:
+
 bundle exec rspec
-```
 
----
+------------------------------------------------------------------------
 
-## Δοκιμή με httpie (ενδεικτικά)
+## Έλεγχος μέσω HTTPie
 
-### Signup
+Τα endpoints δοκιμάστηκαν και μέσω HTTPie για επιβεβαίωση της ορθής
+λειτουργίας των HTTP μεθόδων και της αποστολής του JWT token.
 
-```bash
-http POST :3000/signup name=Test email=test@test.com password=123456
-```
+Παράδειγμα:
 
-### Login
+http POST :3000/auth/login email=swagger@test.com password=123456
 
-```bash
-http POST :3000/auth/login email=test@test.com password=123456
-```
-
-### Δημιουργία Todo
-
-```bash
-http POST :3000/todos title="My Todo" "Authorization:Bearer TOKEN"
-```
-
----
-
-## Endpoints
-
-### Authentication
-
-```
-POST /signup
-POST /auth/login
-GET /auth/logout
-```
-
-### Todos
-
-```
-GET /todos
-POST /todos
-GET /todos/:id
-PUT /todos/:id
-DELETE /todos/:id
-```
-
-### Todo Items
-
-```
-POST /todos/:id/items
-GET /todos/:id/items/:iid
-PUT /todos/:id/items/:iid
-DELETE /todos/:id/items/:iid
-```
-
----
-
-## Ασφάλεια
-
-Η εφαρμογή χρησιμοποιεί JWT (JSON Web Tokens).
-
-Κάθε προστατευμένο endpoint απαιτεί:
-
-```
-Authorization: Bearer <token>
-```
-
-Η εξουσιοδότηση (authorization) διασφαλίζει ότι κάθε χρήστης έχει πρόσβαση  
-μόνο στα δικά του Todos και Items.
-
----
+http GET :3000/todos "Authorization:Bearer `<token>`{=html}"
